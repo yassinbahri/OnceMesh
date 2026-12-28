@@ -86,6 +86,12 @@ jobs:
       - run: python -m build
       - run: python -m twine check dist/*
       - run: python scripts/verify_distribution.py dist
+      - name: Build against the declared setuptools minimum series
+        run: |
+          python -m venv /tmp/oncemesh-minimum-build
+          /tmp/oncemesh-minimum-build/bin/python -m pip install "setuptools>=77,<78" "build>=1.3,<2" wheel
+          /tmp/oncemesh-minimum-build/bin/python -m build --no-isolation --outdir /tmp/oncemesh-minimum-dist
+          python -m twine check /tmp/oncemesh-minimum-dist/*
 
   docker-federation:
     name: Docker federation acceptance
